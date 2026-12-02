@@ -53,7 +53,7 @@ func sonar_floor():
 	var sonar_precision = pow(2,6)
 	for i in sonar_precision:
 		#var direction := Vector3(randf_range(-1,1), randf_range(0.4,0.1) * [1,-1].pick_random(), randf_range(-1,1)).normalized()
-		var direction := Vector3(randf_range(-1,1), randf_range(-0.2,-0.05), randf_range(-1,1)).normalized()
+		var direction := Vector3(randf_range(-1,1), randf_range(-0.35,-0.05), randf_range(-1,1)).normalized()
 		ray_cast_3d.target_position = direction * sonar_range
 		ray_cast_3d.force_raycast_update()
 		if ray_cast_3d.is_colliding():
@@ -64,13 +64,12 @@ func sonar_floor():
 			
 			add_blip(hit_pos, near_color.lerp(far_color, distance_normalized) * Color(0.15,0.15,0.15), distance_normalized, floor)
 
-# Swing
+
 func sonar_walls():
 	var sonar_precision = pow(2,6)
 	@warning_ignore("integer_division")
 	for i in sonar_precision:
-		var angle : float = i / (sonar_precision / TAU)
-		var direction := Vector3(sin(angle), 0.0, cos(angle)).normalized()
+		var direction := Vector3(randf_range(-1,1), 0.0, randf_range(-1,1)).normalized()
 		ray_cast_3d.target_position = direction * sonar_range
 		ray_cast_3d.force_raycast_update()
 		if ray_cast_3d.is_colliding():
@@ -80,6 +79,20 @@ func sonar_walls():
 			var distance_normalized := distance / sonar_range
 			
 			add_blip(hit_pos, near_color.lerp(far_color, distance_normalized), distance_normalized * max_error_offset, walls)
+	#var sonar_precision = pow(2,6)
+	#@warning_ignore("integer_division")
+	#for i in sonar_precision:
+		#var angle : float = i / (sonar_precision / TAU)
+		#var direction := Vector3(sin(angle), 0.0, cos(angle)).normalized()
+		#ray_cast_3d.target_position = direction * sonar_range
+		#ray_cast_3d.force_raycast_update()
+		#if ray_cast_3d.is_colliding():
+			#var hit_pos := ray_cast_3d.get_collision_point()
+			#
+			#var distance := hit_pos.distance_to(dev_exterior.global_position)
+			#var distance_normalized := distance / sonar_range
+			#
+			#add_blip(hit_pos, near_color.lerp(far_color, distance_normalized), distance_normalized * max_error_offset, walls)
 
 
 func sonar_passive():

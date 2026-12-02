@@ -8,6 +8,36 @@ top_radius = 0.0
 bottom_radius = 2.5
 height = 4.8
 
+[sub_resource type="Curve" id="Curve_2h827"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.13432837, 1), 0.0, 0.0, 0, 0, Vector2(0.7798508, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_hvdsm"]
+curve = SubResource("Curve_2h827")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k0n8d"]
+particle_flag_damping_as_friction = true
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 1.0
+gravity = Vector3(0, 1.5, 0)
+damping_min = 1.0
+damping_max = 1.0
+alpha_curve = SubResource("CurveTexture_hvdsm")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tffsh"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.080783345, 0.080783345, 0.080783345, 1)
+backlight_enabled = true
+backlight = Color(1, 1, 1, 1)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_fjth5"]
+material = SubResource("StandardMaterial3D_tffsh")
+
 [node name="ThermalVent" type="Node3D" unique_id=1434486017]
 script = ExtResource("1_smte2")
 
@@ -17,3 +47,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1836844405]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1000001, 0)
 mesh = SubResource("CylinderMesh_beyo5")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=304870867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+cast_shadow = 0
+amount = 64
+lifetime = 8.0
+visibility_aabb = AABB(-4, -4, -4, 8, 32, 8)
+process_material = SubResource("ParticleProcessMaterial_k0n8d")
+draw_pass_1 = SubResource("QuadMesh_fjth5")

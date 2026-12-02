@@ -1,48 +1,21 @@
-@tool
-extends CharacterBody3D
+#@tool
+extends RigidBody3D
 
-@export_tool_button("go") var go_action = go
-@export_tool_button("stop") var stop_action = stop
+@onready var ray_cast_3d: RayCast3D = $RayCast3D
 
-@onready var front_l_target: Marker3D = $Front_L_Target
-@onready var front_r_target: Marker3D = $Front_R_Target
-@onready var mid_l_target: Marker3D = $Mid_L_Target
-@onready var mid_r_target: Marker3D = $Mid_R_Target
-@onready var back_l_target: Marker3D = $Back_L_Target
-@onready var back_r_target: Marker3D = $Back_R_Target
-
-@onready var front_l_marker: Marker3D = $Front_L_Marker
-@onready var front_r_marker: Marker3D = $Front_R_Marker
-@onready var mid_l_marker: Marker3D = $Mid_L_Marker
-@onready var mid_r_marker: Marker3D = $Mid_R_Marker
-@onready var back_l_marker: Marker3D = $Back_L_Marker
-@onready var back_r_marker: Marker3D = $Back_R_Marker
-
-@onready var target_container: Node3D = $Targets
-@onready var marker_container: Node3D = $Markers
-
-func go():
-	velocity.z = -0.5
-
-func stop():
-	velocity = Vector3.ZERO
-
+var t := 0.0
 func _physics_process(delta: float) -> void:
-	move_and_slide()
-
-#func reset():
-	#var targets : Array = target_container.get_children()
-	#
-	#var markers : Array = marker_container.get_children()
-	#
-	#for i in targets.size():
-		#targets[i].global_position = markers[i].global_position
-
-#func _physics_process(delta: float) -> void:
-	#var targets : Array = target_container.get_children()
-	#
-	#var markers : Array = marker_container.get_children()
-	#
-	#for i in targets.size():
-		#if targets[i].global_position.distance_to(markers[i].global_position) > 1.1:
-			#targets[i].global_position = markers[i].global_position
+	t += delta
+	
+	apply_central_force(-global_basis.z * 0.25 * mass)
+	apply_torque(Vector3.UP * cos(t * 0.5) * 0.1 * mass)
+	
+	ray_cast_3d.target_position = to_local(global_position + (Vector3.DOWN * 2.5))
+	ray_cast_3d.force_raycast_update()
+	if ray_cast_3d.is_colliding():
+		apply_central_force(Vector3.UP * 0.1 * mass)
+		return
+	
+	
+	apply_central_force(Vector3.DOWN * 0.2 * mass)
+	#ray_cast_3d

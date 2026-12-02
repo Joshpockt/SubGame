@@ -88,15 +88,19 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5644534, 2.310649, -18.2247)
 light_color = Color(0.99, 0.9438, 0.7128, 1)
 light_energy = 64.0
+light_volumetric_fog_energy = 0.5
 spot_range = 500.0
-spot_attenuation = 2.0
+spot_attenuation = 1.35
+spot_angle = 25.0
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1706362357]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.564, 2.311, -18.225)
 light_color = Color(0.99, 0.9438, 0.7128, 1)
 light_energy = 64.0
+light_volumetric_fog_energy = 0.5
 spot_range = 500.0
-spot_attenuation = 2.0
+spot_attenuation = 1.35
+spot_angle = 25.0
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1102759865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -27)
@@ -125,7 +129,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -21.5)
 [node name="SonarTransceiver" type="Node3D" parent="." unique_id=256956669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
 script = ExtResource("4_gidhb")
-sonar_range = 300.0
+sonar_range = 500.0
 max_error_offset = 15.0
 
 [node name="RayCast3D" type="RayCast3D" parent="SonarTransceiver" unique_id=745815342]
@@ -141,7 +145,7 @@ size = Vector2i(128, 128)
 
 [node name="Camera2D" type="Camera2D" parent="SonarTransceiver/SubViewport" unique_id=1700538096]
 ignore_rotation = false
-zoom = Vector2(0.2, 0.2)
+zoom = Vector2(0.1, 0.1)
 
 [node name="ColorRect" type="ColorRect" parent="SonarTransceiver/SubViewport/Camera2D" unique_id=1333225294]
 custom_minimum_size = Vector2(2000, 2000)
