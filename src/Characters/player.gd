@@ -29,8 +29,11 @@ func _ready() -> void:
 	
 	if is_multiplayer_authority():
 		camera_3d.current = true
-		$CameraPivot/MeshInstance3D.hide()
+		#$CameraPivot/MeshInstance3D.hide()
 		$MeshInstance3D.hide()
+	else:
+		camera_3d.hide()
+	
 	var f = func(_collision_direction: Vector3, strength: float): shake_screen(strength * 0.05)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if sub_exterior:

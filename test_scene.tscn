@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://c4d5o2a0f2fgs"]
 
 [ext_resource type="Script" uid="uid://b238s162comny" path="res://test_scene.gd" id="1_7cbxl"]
+[ext_resource type="PackedScene" uid="uid://1vhx3e3e0f80" path="res://src/Characters/player.tscn" id="2_ia1lp"]
+[ext_resource type="PackedScene" uid="uid://b01kt6b3n182i" path="res://src/Ships/SubComponents/DevHelm/dev_helm.tscn" id="3_sasra"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6adnx"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -12,11 +14,10 @@ sky_material = SubResource("ProceduralSkyMaterial_6adnx")
 [sub_resource type="Environment" id="Environment_ia1lp"]
 background_mode = 2
 sky = SubResource("Sky_uhqqe")
-glow_enabled = true
 volumetric_fog_density = 0.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_dklud"]
-size = Vector2(10, 10)
+size = Vector2(20, 20)
 
 [node name="TestScene" type="Node3D" unique_id=804774785]
 script = ExtResource("1_7cbxl")
@@ -33,3 +34,8 @@ mesh = SubResource("PlaneMesh_dklud")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1746652188]
 transform = Transform3D(0.9998477, 0.0045170146, -0.016857726, 0, 0.96592575, 0.258819, 0.017452406, -0.2587796, 0.96577865, 1.3246552, 1.0469174, 3.7488687)
+
+[node name="Player" parent="." unique_id=1312657620 instance=ExtResource("2_ia1lp")]
+
+[node name="Helm" parent="." unique_id=1236775955 instance=ExtResource("3_sasra")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
