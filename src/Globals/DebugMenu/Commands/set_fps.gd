@@ -15,7 +15,8 @@ func get_verbose_help_text() -> String:
 
 func execute(operands: Array[String] = []):
 	if operands.size() <= 0:
-		DebugMenu.print_console_error("Did not supply desired fps.")
+		#Engine.max_fps = 0
+		DebugMenu.print_console("Max fps is currently \"%d\"" % Engine.max_fps)
 		return
 	
 	var fps = operands[0].to_int()

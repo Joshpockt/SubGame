@@ -21,10 +21,12 @@ func execute(operands: Array[String] = []):
 		operands[0] += ".tscn"
 	
 	var path = DebugMenu.file_system.get_current_dir()
-	if operands[0].begins_with("res://"):
+	if DebugMenu.file_system.get_current_dir() == "res://":
 		path += operands[0]
 	else:
 		path += "/" + operands[0]
+	
+	print(path)
 	
 	var scene : Resource = load(path)
 	var error = get_tree().change_scene_to_packed(scene)

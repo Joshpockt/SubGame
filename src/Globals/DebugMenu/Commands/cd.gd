@@ -31,4 +31,4 @@ func execute(operands: Array[String] = []):
 		else:
 			DebugMenu.file_system.change_dir(path + "/" + operands[0])
 	
-	DebugMenu.print_console("")
+	#DebugMenu.print_console("")

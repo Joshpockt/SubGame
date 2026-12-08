@@ -66,11 +66,11 @@ func enter(text: String):
 func print_console(text: String):
 	rich_text_label.text += text + "\n"
 
-func print_console_warning(text: String):
-	rich_text_label.text += "[color=yellow][wave]WARNING[/wave][/color]: " + text + "\n"
+func print_console_warning(text: String, type: String = "WARNING"):
+	rich_text_label.text += "[color=yellow][wave freq=5]%s[/wave][/color]: " % type + text + "\n"
 
-func print_console_error(text: String):
-	rich_text_label.text += "[color=red][shake rate=20 level=15]ERROR[/shake][/color]: " + text + "\n"
+func print_console_error(text: String, type: String = "ERROR"):
+	rich_text_label.text += "[color=red][shake rate=20 level=15]%s[/shake][/color]: " % type + text + "\n"
 
 func clear_console():
 	rich_text_label.text = ""

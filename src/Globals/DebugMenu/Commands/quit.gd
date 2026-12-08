@@ -15,6 +15,6 @@ func get_verbose_help_text() -> String:
 
 func execute(_operands: Array[String] = []):
 	DebugMenu.clear_console()
-	DebugMenu.print_console("Goodbye.")
-	await get_tree().create_timer(0.5).timeout
+	DebugMenu.print_console("[wave freq=5 amp=50]Goodbye.")
+	await get_tree().create_timer(1.0).timeout
 	get_tree().quit()

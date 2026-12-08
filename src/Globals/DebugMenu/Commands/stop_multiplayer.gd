@@ -1,0 +1,17 @@
+extends DebugCommand
+
+
+func get_keywords() -> Array[String]:
+	return ["stop-multiplayer"]
+
+
+func get_help_text() -> String:
+	return "Kills current multiplayer instance."
+
+
+func get_verbose_help_text() -> String:
+	return "Kills current multiplayer instance."
+
+
+func execute(_operands: Array[String] = []):
+	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
