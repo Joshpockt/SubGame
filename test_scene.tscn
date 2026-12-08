@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://c4d5o2a0f2fgs"]
 
 [ext_resource type="Script" uid="uid://b238s162comny" path="res://test_scene.gd" id="1_7cbxl"]
-[ext_resource type="PackedScene" uid="uid://1vhx3e3e0f80" path="res://src/Characters/player.tscn" id="2_ia1lp"]
-[ext_resource type="PackedScene" uid="uid://b01kt6b3n182i" path="res://src/Ships/SubComponents/DevHelm/dev_helm.tscn" id="3_sasra"]
+[ext_resource type="PackedScene" uid="uid://c864js3238ehe" path="res://src/Creatures/DevFish/dev_fish.tscn" id="2_ia1lp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6adnx"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -16,9 +15,6 @@ background_mode = 2
 sky = SubResource("Sky_uhqqe")
 volumetric_fog_density = 0.0
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_dklud"]
-size = Vector2(20, 20)
-
 [node name="TestScene" type="Node3D" unique_id=804774785]
 script = ExtResource("1_7cbxl")
 
@@ -29,13 +25,14 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1371183759]
 environment = SubResource("Environment_ia1lp")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1315733251]
-mesh = SubResource("PlaneMesh_dklud")
-
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1746652188]
-transform = Transform3D(0.9998477, 0.0045170146, -0.016857726, 0, 0.96592575, 0.258819, 0.017452406, -0.2587796, 0.96577865, 1.3246552, 1.0469174, 3.7488687)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24)
 
-[node name="Player" parent="." unique_id=1312657620 instance=ExtResource("2_ia1lp")]
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=213033650]
+use_collision = true
 
-[node name="Helm" parent="." unique_id=1236775955 instance=ExtResource("3_sasra")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=968990435]
+flip_faces = true
+size = Vector3(20, 20, 20)
+
+[node name="DevFish" parent="." unique_id=297756122 instance=ExtResource("2_ia1lp")]

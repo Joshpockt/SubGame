@@ -3,6 +3,8 @@ class_name Player
 
 @export var current_item : Item
 
+static var mouse_users : Array[String] = []
+
 var sub_interior : SubInterior
 var sub_exterior : SubExterior
 var mouse_motion := Vector2.ZERO
@@ -13,6 +15,14 @@ var shake_fade := 4.0
 @onready var camera_3d: Camera3D = $CameraPivot/Camera3D
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var collision_point_sampler: CollisionPointSampler = $CameraPivot/CollisionPointSampler
+
+static func add_mouse_user(user_name: String):
+	if !mouse_users.has(user_name):
+		mouse_users.append(user_name)
+
+static func remove_mouse_user(user_name):
+	if mouse_users.has(user_name):
+		mouse_users.erase(user_name)
 
 static func get_player(peer_id: int) -> Player:
 	if Networking.players.has(peer_id):
@@ -44,6 +54,11 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("drop_item"):
 		remove_item()
 	
+	if !mouse_users.is_empty():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
 	if current_item:
 		$Label3D.text = "item: " + current_item.name
 	else:
@@ -64,6 +79,8 @@ func _process(delta: float) -> void:
 func _physics_process(_delta: float) -> void:
 	if !is_multiplayer_authority(): return
 	
+	if DebugMenu.visible: return
+	
 	var direction := Vector3(
 		Input.get_axis("move_left", "move_right"),
 		0,
@@ -74,6 +91,7 @@ func _physics_process(_delta: float) -> void:
 	if can_move: move_and_slide()
 	else: velocity = Vector3.ZERO
 	
+	# FIXME: why is this in physics process ;-;
 	if can_move:
 		mouse_motion *= 0.0010
 		camera_pivot.rotation.x = clamp(camera_pivot.rotation.x + mouse_motion.y, -PI/2, PI/2)
@@ -87,6 +105,9 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			mouse_motion -= event.screen_relative
+
+func _exit_tree() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func shake_screen(strength: float):
 	current_shake = sqrt(abs(strength / 10))

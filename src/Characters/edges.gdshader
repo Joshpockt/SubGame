@@ -105,10 +105,10 @@ void fragment() {
 	//view.xyz /= view.w;
 	//float linear_depth = -view.z;
 	
-	ALPHA = 0.0;
-	ALPHA = vec3(depth_mask || normal_mask ? vec3(1.0) : vec3(0.0)).r;
+	//ALPHA = 0.0;
+	//ALPHA = vec3(depth_mask || normal_mask ? vec3(1.0) : vec3(0.0)).r;
 	
-	//ALBEDO = vec3(depth_mask || normal_mask ? vec3(1.0) : vec3(0.0));
+	ALBEDO = vec3(depth_mask || normal_mask ? vec3(1.0) : vec3(0.0));
 	//ALBEDO = vec3(depth_mask ? vec3(1.0) : vec3(0.0));
 	//ALBEDO = vec3(normal_mask ? vec3(1.0) : vec3(0.0));
 	//ALBEDO = vec3(1.0) * depth_texture / 10.0;

@@ -1,0 +1,20 @@
+extends DebugCommand
+
+
+func get_keywords() -> Array[String]:
+	return ["quit", "exit", "q"]
+
+
+func get_help_text() -> String:
+	return "Quits the game."
+
+
+func get_verbose_help_text() -> String:
+	return "Quits the game."
+
+
+func execute(_operands: Array[String] = []):
+	DebugMenu.clear_console()
+	DebugMenu.print_console("Goodbye.")
+	await get_tree().create_timer(0.5).timeout
+	get_tree().quit()

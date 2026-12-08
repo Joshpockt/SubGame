@@ -77,7 +77,7 @@ func _ready() -> void:
 
 var fill_level_ghost : float = 0.0
 func _process(delta: float) -> void:
-	var compartments : Array[Compartment]
+	#var compartments : Array[Compartment]
 	
 	
 	$Label3D.text = str(snapped(fill_volume, 0.001))

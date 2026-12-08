@@ -6,6 +6,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_onrkg"]
 radius = 0.25
+height = 1.9
 
 [sub_resource type="GDScript" id="GDScript_srcsy"]
 script/source = "extends RayCast3D
@@ -127,19 +128,23 @@ collision_layer = 2
 script = ExtResource("1_d7uvo")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1916812783]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 shape = SubResource("CapsuleShape3D_onrkg")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=372035538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
+[node name="OmniLight3D" type="OmniLight3D" parent="CameraPivot" unique_id=926751544]
+light_energy = 0.005
+omni_range = 3.0
+omni_attenuation = 0.0
+
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1476728387]
 
 [node name="InteractionRay" type="RayCast3D" parent="CameraPivot" unique_id=1510077582]
 target_position = Vector3(0, 0, -2)
-collision_mask = 8
+collision_mask = 9
 collide_with_areas = true
-collide_with_bodies = false
 script = SubResource("GDScript_srcsy")
 
 [node name="CollisionPointSampler" type="Node3D" parent="CameraPivot" unique_id=1002447440]

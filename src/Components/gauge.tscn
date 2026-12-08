@@ -64,6 +64,7 @@ script = ExtResource("1_h1p1d")
 [node name="Cylinder" type="MeshInstance3D" parent="." unique_id=2114369208]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_5swve")
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_krqox")
 
 [node name="Title" type="Label3D" parent="." unique_id=1128580777]
@@ -119,4 +120,5 @@ transform = Transform3D(-0.3090169, 0.9510564, 0, -0.9510564, -0.3090169, 0, 0, 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="NeedlePivot" unique_id=421386891]
 transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0, 0, -0.03)
 material_override = SubResource("StandardMaterial3D_dklud")
+cast_shadow = 0
 mesh = SubResource("QuadMesh_beyo5")

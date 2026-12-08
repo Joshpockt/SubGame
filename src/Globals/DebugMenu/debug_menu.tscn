@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://n8ydvu4t3a3l"]
+
+[ext_resource type="Script" uid="uid://cyr0n4ifm71gq" path="res://src/Globals/DebugMenu/debug_menu.gd" id="1_u5jp3"]
+[ext_resource type="Theme" uid="uid://b654plg312vf5" path="res://Assets/Themes/debug.tres" id="2_srad0"]
+
+[node name="DebugMenu" type="CanvasLayer" unique_id=394045597]
+layer = 100
+script = ExtResource("1_u5jp3")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1165768460]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_srad0")
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1811928777]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=454387351]
+custom_minimum_size = Vector2(600, 600)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/Control" unique_id=1815288732]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer/Control/VBoxContainer" unique_id=1981928687]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/Control/VBoxContainer/Control" unique_id=1613209977]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/Control/VBoxContainer/Control" unique_id=1662299280]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/Control/VBoxContainer/Control/MarginContainer" unique_id=508505324]
+unique_name_in_owner = true
+z_index = 10
+clip_contents = false
+layout_mode = 2
+bbcode_enabled = true
+scroll_following = true
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/HBoxContainer/Control/VBoxContainer" unique_id=1720483458]
+unique_name_in_owner = true
+layout_mode = 2
+keep_editing_on_text_submit = true
+caret_blink = true
+
+[node name="RealTimeThings" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1912486977]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RealTimeThings" unique_id=1180275555]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+offset_right = 200.0
+offset_bottom = 131.0
+
+[node name="FPSLabel" type="Label" parent="MarginContainer/HBoxContainer/RealTimeThings/VBoxContainer" unique_id=366485772]
+unique_name_in_owner = true
+layout_mode = 2
+text = "FPS"
+
+[node name="FrameTimeLabel" type="Label" parent="MarginContainer/HBoxContainer/RealTimeThings/VBoxContainer" unique_id=2144629950]
+unique_name_in_owner = true
+layout_mode = 2
+text = "FRAME TIME"
+
+[node name="FramesLabel" type="Label" parent="MarginContainer/HBoxContainer/RealTimeThings/VBoxContainer" unique_id=173990271]
+unique_name_in_owner = true
+layout_mode = 2
+text = "FRAMES DRAWN"
+
+[node name="TicksLabel" type="Label" parent="MarginContainer/HBoxContainer/RealTimeThings/VBoxContainer" unique_id=384898935]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TICKS"
+
+[node name="ClientOrServerLabel" type="Label" parent="MarginContainer/HBoxContainer/RealTimeThings/VBoxContainer" unique_id=2096124989]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MULTIPLAYER ID"

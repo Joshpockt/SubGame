@@ -1,0 +1,14 @@
+[gd_resource type="Theme" format=3 uid="uid://b654plg312vf5"]
+
+[ext_resource type="FontFile" uid="uid://d1jsrg3vygda6" path="res://Assets/Fonts/PxPlus_IBM_VGA_9x16.ttf" id="1_v8wdn"]
+
+[resource]
+LineEdit/font_sizes/font_size = 24
+LineEdit/fonts/font = ExtResource("1_v8wdn")
+RichTextLabel/constants/line_separation = 6
+RichTextLabel/font_sizes/bold_font_size = 24
+RichTextLabel/font_sizes/bold_italics_font_size = 24
+RichTextLabel/font_sizes/italics_font_size = 24
+RichTextLabel/font_sizes/mono_font_size = 24
+RichTextLabel/font_sizes/normal_font_size = 24
+RichTextLabel/fonts/normal_font = ExtResource("1_v8wdn")
