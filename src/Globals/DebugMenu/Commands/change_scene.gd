@@ -19,10 +19,16 @@ func execute(operands: Array[String] = []):
 		return
 	if !operands[0].ends_with(".tscn") or operands[0].ends_with(".scn"):
 		operands[0] += ".tscn"
+	
+	var path = DebugMenu.file_system.get_current_dir()
 	if operands[0].begins_with("res://"):
-		var scene : Resource = load(operands[0])
-		var error = get_tree().change_scene_to_packed(scene)
-		if error == OK:
-			DebugMenu.print_console("Changed scene to: \"%s\"" % str(scene.resource_path))
-		if error == Error.ERR_INVALID_PARAMETER:
-			DebugMenu.print_console_error("\"%s\" is not a vaild path." % operands[0])
+		path += operands[0]
+	else:
+		path += "/" + operands[0]
+	
+	var scene : Resource = load(path)
+	var error = get_tree().change_scene_to_packed(scene)
+	if error == OK:
+		DebugMenu.print_console("Changed scene to: \"%s\"" % str(scene.resource_path))
+	if error == Error.ERR_INVALID_PARAMETER:
+		DebugMenu.print_console_error("\"%s\" is not a vaild path." % operands[0])

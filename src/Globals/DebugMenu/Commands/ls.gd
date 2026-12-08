@@ -14,10 +14,10 @@ func get_verbose_help_text() -> String:
 
 
 func execute(_operands: Array[String] = []):
-	var file_system := DirAccess.open("res://")
-	for i in file_system.get_directories():
+	#var file_system := DirAccess.open("res://")
+	for i in DebugMenu.file_system.get_directories():
 		DebugMenu.print_console("[color=CYAN]" + i + "/" + "[/color]")
-	for i in file_system.get_files():
+	for i in DebugMenu.file_system.get_files():
 		DebugMenu.print_console(i)
 	
 	DebugMenu.print_console("")

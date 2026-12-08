@@ -14,7 +14,7 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cq2vt"]
 albedo_texture = ExtResource("3_cq2vt")
 metallic = 0.75
-roughness = 0.39
+roughness = 0.6
 texture_filter = 0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2eb5q"]
@@ -61,6 +61,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.333, 1.6, 0)
 material_override = SubResource("ShaderMaterial_cq2vt")
 script = ExtResource("6_c335d")
 screen_id = "FRONT"
+
+[node name="AreaLight3D" type="AreaLight3D" parent="Visuals/display" unique_id=291160923]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0.0068128183)
+light_energy = 0.1
+light_specular = 0.1
+shadow_enabled = true
+area_range = 1.0
+area_attenuation = 2.0
+area_size = Vector2(0.65, 0.65)
 
 [node name="InteractionArea" type="Area3D" parent="." unique_id=1057324836]
 visible = false

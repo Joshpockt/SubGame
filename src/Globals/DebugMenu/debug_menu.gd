@@ -10,6 +10,7 @@ extends CanvasLayer
 @onready var rich_text_label: RichTextLabel = %RichTextLabel
 
 var commands : Array[DebugCommand] = []
+var file_system := DirAccess.open("res://")
 
 func _ready() -> void:
 	close()
@@ -83,6 +84,7 @@ func _process(_delta: float) -> void:
 			close()
 	
 	if visible:
+		line_edit.placeholder_text = file_system.get_current_dir()
 		fps_label.text = "FPS: " + str(Engine.get_frames_per_second())
 		frame_time_label.text = "Frame Time ms: " + str(Performance.get_monitor(Performance.TIME_PROCESS) * 1000)
 		frames_label.text = "Frames Drawn: " + str(Engine.get_frames_drawn())
