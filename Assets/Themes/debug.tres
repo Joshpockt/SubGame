@@ -1,14 +1,39 @@
 [gd_resource type="Theme" format=3 uid="uid://b654plg312vf5"]
 
 [ext_resource type="FontFile" uid="uid://d1jsrg3vygda6" path="res://Assets/Fonts/PxPlus_IBM_VGA_9x16.ttf" id="1_v8wdn"]
+[ext_resource type="Texture2D" uid="uid://c3f66wgcf6xuk" path="res://Assets/Textures/cool_normal_2.png" id="2_lvjjk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_okog3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nmr1l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qd3rl"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nmr1l"]
+texture = ExtResource("2_lvjjk")
+texture_margin_left = 64.0
+texture_margin_top = 64.0
+texture_margin_right = 64.0
+texture_margin_bottom = 64.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xtrer"]
 
 [resource]
 LineEdit/font_sizes/font_size = 24
 LineEdit/fonts/font = ExtResource("1_v8wdn")
+LineEdit/styles/focus = SubResource("StyleBoxEmpty_okog3")
+LineEdit/styles/normal = SubResource("StyleBoxEmpty_nmr1l")
+LineEdit/styles/read_only = SubResource("StyleBoxEmpty_qd3rl")
+Panel/styles/panel = SubResource("StyleBoxTexture_nmr1l")
+RichTextLabel/colors/font_shadow_color = Color(0, 0, 0, 1)
 RichTextLabel/constants/line_separation = 6
+RichTextLabel/constants/shadow_offset_x = 2
+RichTextLabel/constants/shadow_offset_y = 2
+RichTextLabel/constants/shadow_outline_size = 0
 RichTextLabel/font_sizes/bold_font_size = 24
 RichTextLabel/font_sizes/bold_italics_font_size = 24
 RichTextLabel/font_sizes/italics_font_size = 24
 RichTextLabel/font_sizes/mono_font_size = 24
 RichTextLabel/font_sizes/normal_font_size = 24
 RichTextLabel/fonts/normal_font = ExtResource("1_v8wdn")
+RichTextLabel/styles/focus = SubResource("StyleBoxEmpty_xtrer")

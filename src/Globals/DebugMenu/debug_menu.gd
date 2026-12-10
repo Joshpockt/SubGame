@@ -7,13 +7,18 @@ extends CanvasLayer
 @onready var client_or_server_label: Label = %ClientOrServerLabel
 
 @onready var line_edit: LineEdit = %LineEdit
+#@onready var line_edit_2: LineEdit = %LineEdit2
+
 @onready var rich_text_label: RichTextLabel = %RichTextLabel
+#@onready var rich_text_label_2: RichTextLabel = %RichTextLabel2
 
 var commands : Array[DebugCommand] = []
 var file_system := DirAccess.open("res://")
 
 func _ready() -> void:
 	close()
+	
+	clear_console()
 	
 	line_edit.text_submitted.connect(enter)
 	
@@ -84,6 +89,8 @@ func _process(_delta: float) -> void:
 			close()
 	
 	if visible:
+		#rich_text_label_2.text = rich_text_label.text
+		#line_edit_2.text = line_edit.text
 		line_edit.placeholder_text = file_system.get_current_dir()
 		fps_label.text = "FPS: " + str(Engine.get_frames_per_second())
 		frame_time_label.text = "Frame Time ms: " + str(Performance.get_monitor(Performance.TIME_PROCESS) * 1000)

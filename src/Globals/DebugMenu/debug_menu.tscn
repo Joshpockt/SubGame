@@ -2,6 +2,20 @@
 
 [ext_resource type="Script" uid="uid://cyr0n4ifm71gq" path="res://src/Globals/DebugMenu/debug_menu.gd" id="1_u5jp3"]
 [ext_resource type="Theme" uid="uid://b654plg312vf5" path="res://Assets/Themes/debug.tres" id="2_srad0"]
+[ext_resource type="Shader" uid="uid://cdeusle7m43e7" path="res://src/Globals/DebugMenu/debug_menu.gdshader" id="3_k0gvq"]
+[ext_resource type="Texture2D" uid="uid://cs85ro443530a" path="res://Assets/Textures/perlin_1.png" id="4_xtrer"]
+[ext_resource type="Texture2D" uid="uid://c3f66wgcf6xuk" path="res://Assets/Textures/cool_normal_2.png" id="5_kp6b7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cmr5n"]
+shader = ExtResource("3_k0gvq")
+shader_parameter/noise = ExtResource("4_xtrer")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lvjjk"]
+texture = ExtResource("5_kp6b7")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
 
 [node name="DebugMenu" type="CanvasLayer" unique_id=394045597]
 layer = 100
@@ -45,6 +59,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/Control/VBoxContainer/Control" unique_id=1613209977]
+material = SubResource("ShaderMaterial_cmr5n")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,10 +75,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 
 [node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/Control/VBoxContainer/Control/MarginContainer" unique_id=508505324]
 unique_name_in_owner = true
@@ -71,12 +86,45 @@ z_index = 10
 clip_contents = false
 layout_mode = 2
 bbcode_enabled = true
+text = "Place Holder."
 scroll_following = true
 
-[node name="LineEdit" type="LineEdit" parent="MarginContainer/HBoxContainer/Control/VBoxContainer" unique_id=1720483458]
+[node name="Control2" type="Control" parent="MarginContainer/HBoxContainer/Control/VBoxContainer" unique_id=128183782]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Control3" type="Control" parent="MarginContainer/HBoxContainer/Control/VBoxContainer" unique_id=1767609476]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/Control/VBoxContainer/Control3" unique_id=1513994273]
+material = SubResource("ShaderMaterial_cmr5n")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_lvjjk")
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/HBoxContainer/Control/VBoxContainer/Control3" unique_id=1481662470]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/HBoxContainer/Control/VBoxContainer/Control3/MarginContainer2" unique_id=1720483458]
 unique_name_in_owner = true
 layout_mode = 2
 keep_editing_on_text_submit = true
+flat = true
 caret_blink = true
 
 [node name="RealTimeThings" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1912486977]
@@ -113,3 +161,13 @@ text = "TICKS"
 unique_name_in_owner = true
 layout_mode = 2
 text = "MULTIPLAYER ID"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1878405901]
+visible = false
+z_index = -3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_xtrer")

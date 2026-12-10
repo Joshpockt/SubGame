@@ -546,7 +546,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 6.9, -7.6)
 
 [node name="luther_sub_int" parent="." unique_id=710686779 instance=ExtResource("12_sgp5y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-metadata/_edit_lock_ = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=476729261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, -1.2)

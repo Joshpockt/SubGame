@@ -142,6 +142,7 @@ common/physics_interpolation=true
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/compress_with_gpu=false
 textures/default_filters/use_nearest_mipmap_filter=true
 anti_aliasing/quality/use_debanding=true
 textures/decals/filter=0

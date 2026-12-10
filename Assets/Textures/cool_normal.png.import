@@ -2,19 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cn2jibjvqmxu5"
-path="res://.godot/imported/luther_sub_int_mesh.png-8fe0030ddf4648134f373eb675ff3ac5.ctex"
+uid="uid://jbpeulvk0el8"
+path="res://.godot/imported/cool_normal.png-c63f7916b82f2a0c8ed751b109a16535.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "86b75be608ac409a7f322a238f4bff67"
 }
 
 [deps]
 
-source_file="res://Assets/Models/Subs/LutherSub/luther_sub_int_mesh.png"
-dest_files=["res://.godot/imported/luther_sub_int_mesh.png-8fe0030ddf4648134f373eb675ff3ac5.ctex"]
+source_file="res://Assets/Textures/cool_normal.png"
+dest_files=["res://.godot/imported/cool_normal.png-c63f7916b82f2a0c8ed751b109a16535.ctex"]
 
 [params]
 
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -40,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

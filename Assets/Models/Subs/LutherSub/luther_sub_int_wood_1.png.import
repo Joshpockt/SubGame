@@ -2,23 +2,23 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhhs6argvgyoe"
-path="res://.godot/imported/luther_sub_int_perf_metal.png-ed5a1157ebd131547a86580ea460dccd.ctex"
+uid="uid://mrhpvvsm8bfw"
+path="res://.godot/imported/luther_sub_int_wood_1.png-adb0e3aee84544de3fba42d43eee669e.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "497625f739180658a041f47bac4fc6ad"
+"md5": "7efae3c7227a7895b0d3ce58684bfa00"
 }
 
 [deps]
 
-source_file="res://Assets/Models/Subs/LutherSub/luther_sub_int_perf_metal.png"
-dest_files=["res://.godot/imported/luther_sub_int_perf_metal.png-ed5a1157ebd131547a86580ea460dccd.ctex"]
+source_file="res://Assets/Models/Subs/LutherSub/luther_sub_int_wood_1.png"
+dest_files=["res://.godot/imported/luther_sub_int_wood_1.png-adb0e3aee84544de3fba42d43eee669e.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
