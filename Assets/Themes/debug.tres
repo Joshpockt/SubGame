@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://d1jsrg3vygda6" path="res://Assets/Fonts/PxPlus_IBM_VGA_9x16.ttf" id="1_v8wdn"]
 [ext_resource type="Texture2D" uid="uid://c3f66wgcf6xuk" path="res://Assets/Textures/cool_normal_2.png" id="2_lvjjk"]
+[ext_resource type="Texture2D" uid="uid://bn5xgg53goib3" path="res://icon.svg" id="3_xfyqy"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_okog3"]
 
@@ -17,6 +18,11 @@ texture_margin_right = 64.0
 texture_margin_bottom = 64.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xtrer"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pbn7h"]
+texture = ExtResource("3_xfyqy")
+expand_margin_left = 5.0
+expand_margin_right = 5.0
 
 [resource]
 LineEdit/font_sizes/font_size = 24
@@ -37,3 +43,6 @@ RichTextLabel/font_sizes/mono_font_size = 24
 RichTextLabel/font_sizes/normal_font_size = 24
 RichTextLabel/fonts/normal_font = ExtResource("1_v8wdn")
 RichTextLabel/styles/focus = SubResource("StyleBoxEmpty_xtrer")
+VScrollBar/constants/padding_left = 0
+VScrollBar/constants/padding_right = 0
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_pbn7h")

@@ -2,7 +2,7 @@ extends DebugCommand
 
 
 func get_keywords() -> Array[String]:
-	return ["stop-multiplayer"]
+	return ["stop-multiplayer", "sm"]
 
 
 func get_help_text() -> String:

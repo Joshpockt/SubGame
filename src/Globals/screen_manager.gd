@@ -14,6 +14,10 @@ func register_screen(viewport: SubViewport, id: String) -> void:
 			request.call(texture)
 	#print(screens)
 
+func unregister_all():
+	screens.clear()
+	requests.clear()
+
 func get_screen(id: String) -> ViewportTexture:
 	#print("id")
 	if screens.has(id):
