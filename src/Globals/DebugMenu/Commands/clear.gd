@@ -1,6 +1,10 @@
 extends DebugCommand
 
 
+func get_wanted_operands() -> Array[DebugMenu.OperandType]:
+	return [DebugMenu.OperandType.NIL]
+
+
 func get_keywords() -> Array[String]:
 	return ["clear", "c"]
 

@@ -34,6 +34,7 @@ func request_set_controller(peer_id: int):
 
 @rpc("authority", "call_local", "reliable")
 func update_current_controller_id(peer_id: int):
+	print(peer_id)
 	current_controller_id = peer_id
 	_on_controller_update(peer_id)
 	

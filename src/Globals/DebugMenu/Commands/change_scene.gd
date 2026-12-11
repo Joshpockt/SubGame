@@ -1,6 +1,10 @@
 extends DebugCommand
 
 
+func get_wanted_operands() -> Array[DebugMenu.OperandType]:
+	return [DebugMenu.OperandType.SCENE]
+
+
 func get_keywords() -> Array[String]:
 	return ["change-scene", "cs"]
 

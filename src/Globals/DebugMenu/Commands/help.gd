@@ -27,11 +27,41 @@ func execute(operands: Array[String] = []):
 	for command in DebugMenu.commands:
 			var keywords = command.get_keywords()
 			var message = "[color=CYAN]" + keywords[0] + "[/color]"
+			
+			var wanted_operands := ""
+			if command.get_wanted_operands().is_empty():
+				wanted_operands = "Unknown"
+			else:
+				for want in command.get_wanted_operands():
+					match want:
+						DebugMenu.OperandType.NIL:
+							wanted_operands += "None"
+						DebugMenu.OperandType.STRING:
+							wanted_operands += "String"
+						DebugMenu.OperandType.INT:
+							wanted_operands += "Int"
+						DebugMenu.OperandType.FLOAT:
+							wanted_operands += "Float"
+						DebugMenu.OperandType.COLOR:
+							wanted_operands += "Color"
+						DebugMenu.OperandType.VEC2:
+							wanted_operands += "Vector2"
+						DebugMenu.OperandType.VEC3:
+							wanted_operands += "Vector3"
+						DebugMenu.OperandType.DIR:
+							wanted_operands += "Directory"
+						DebugMenu.OperandType.FILE:
+							wanted_operands += "File"
+						DebugMenu.OperandType.SCENE:
+							wanted_operands += "Scene"
+						_:
+							wanted_operands += "ERROR UNKNOWN OPERAND TYPE"
+			
 			for i in keywords.size():
 				if i == 0:
 					continue
 				message += "[color=GRAY], %s[/color]" % keywords[i]
-			message += ":\n"
+			message += ": [color=DODGER_BLUE](%s)[/color]\n" % wanted_operands
 			if verbose:
 				message += command.get_verbose_help_text() + "\n"
 			else:

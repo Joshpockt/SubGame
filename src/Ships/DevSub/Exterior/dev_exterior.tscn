@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b6gedrrvtpvpd"]
 
 [ext_resource type="Script" uid="uid://dh0mxauxi4iep" path="res://src/Ships/exterior.gd" id="1_6vnwu"]
-[ext_resource type="PackedScene" uid="uid://cddj4ew411efo" path="res://Assets/Models/Subs/submarine.glb" id="2_w4tfr"]
+[ext_resource type="PackedScene" uid="uid://bsuxcx4oqqagu" path="res://Assets/Models/Subs/LutherSub/luther_sub_ext.glb" id="2_shaca"]
 [ext_resource type="Shader" uid="uid://bdtiqlofpncux" path="res://src/Ships/DevSub/Exterior/particle.gdshader" id="3_laggi"]
 [ext_resource type="Script" uid="uid://5u8glf4o0x5" path="res://src/Ships/DevSub/Exterior/sonar_transceiver.gd" id="4_gidhb"]
 [ext_resource type="FontFile" uid="uid://dsxb51kgej2g5" path="res://Assets/Fonts/PxPlus_IBM_EGA_8x8.ttf" id="4_p8a78"]
@@ -13,12 +13,11 @@
 friction = 0.8
 bounce = 0.25
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vo0vy"]
-radius = 5.0
-height = 40.025
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6yaq5"]
+points = PackedVector3Array(-0.00019574165, -1, -5, -0.00019574165, 2.5246782, -5, 1, -1, -4.000783, -1, -1, -4.000783, -1, 2.5246782, -4.000783, -0.00019574165, 3.533885, -4.000783, 1, 2.5246782, -4.000783, 1, -1, 1.999217, -1, -1, 1.999217, -1, 2.5246782, 1.999217, -0.00019574165, 3.533885, 1.999217, 1, 2.5246782, 1.999217, -0.00019574165, -1, 3, -0.00019574165, 2.5246782, 3)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_beyo5"]
-size = Vector3(5, 4, 7)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gahvl"]
+points = PackedVector3Array(5, -0.0009789467, 11.998461, 4.6192245, -1.9136648, 11.998461, 5, -0.0009789467, -15.000483, 4.6192245, 1.9126859, 11.998461, 3.6951838, 1.529953, 15.997299, 3.999608, -0.0009789467, 15.997299, 3.6951838, -1.530932, 15.997299, 2.827917, -2.8288958, 15.997299, 3.5346518, -3.5356302, 11.998461, 4.6192245, -1.9136648, -15.000483, 4.04072, -1.673845, -17.444002, 4.3735313, -0.0009789467, -17.444002, 4.04072, 1.6728659, -17.444002, 4.6192245, 1.9126859, -15.000483, 3.5346518, 3.5346518, 11.998461, 2.827917, 2.827917, 15.997299, 1.8833203, 1.8833203, 18.332218, 2.459867, 1.01899, 18.332218, 2.6634693, -0.0009789467, 18.332218, 2.459867, -1.0199687, 18.332218, 1.8833203, -1.884299, 18.332218, 1.529953, -3.696163, 15.997299, 1.9126859, -4.6202035, 11.998461, 1.01899, -2.4618247, 18.332218, 3.5346518, -3.5356302, -15.000483, 3.092208, -3.0931873, -17.444002, 2.1211824, -2.1221614, -19.003199, 2.7711434, -1.1481988, -19.003199, 2.999217, -0.0009789467, -19.003199, 2.7711434, 1.1472201, -19.003199, 2.1211824, 2.1211824, -19.003199, 3.092208, 3.092208, -17.444002, 3.5346518, 3.5346518, -15.000483, 1.9126859, 4.6192245, 11.998461, 1.529953, 3.6951838, 15.997299, 1.01899, 2.459867, 18.332218, -0.0009789467, -0.0009789467, 19.619911, -0.0009789467, -4.0005875, 15.997299, -0.0009789467, -5, 11.998461, 1.9126859, -4.6202035, -15.000483, -0.0009789467, -2.664448, 18.332218, 1.6728659, -4.0416994, -17.444002, 1.1472201, -2.7721221, -19.003199, -0.0009789467, -0.0009789467, -20, 1.1472201, 2.7711434, -19.003199, 1.6728659, 4.04072, -17.444002, 1.9126859, 4.6192245, -15.000483, -0.0009789467, 5, 11.998461, -0.0009789467, 3.999608, 15.997299, -0.0009789467, 2.6634693, 18.332218, -2.4618247, -1.0199687, 18.332218, -1.884299, -1.884299, 18.332218, -1.0199687, -2.4618247, 18.332218, -1.0199687, 2.459867, 18.332218, -1.884299, 1.8833203, 18.332218, -2.4618247, 1.01899, 18.332218, -2.664448, -0.0009789467, 18.332218, -1.530932, -3.696163, 15.997299, -1.9136648, -4.6202035, 11.998461, -0.0009789467, -5, -15.000483, -0.0009789467, -4.374511, -17.444002, -0.0009789467, -3.0001957, -19.003199, -3.0001957, -0.0009789467, -19.003199, -2.7721221, 1.1472201, -19.003199, -2.1221614, 2.1211824, -19.003199, -1.1481988, 2.7711434, -19.003199, -0.0009789467, 2.999217, -19.003199, -1.1481988, -2.7721221, -19.003199, -2.1221614, -2.1221614, -19.003199, -2.7721221, -1.1481988, -19.003199, -0.0009789467, 4.3735313, -17.444002, -0.0009789467, 5, -15.000483, -1.9136648, 4.6192245, 11.998461, -1.530932, 3.6951838, 15.997299, -4.0005875, -0.0009789467, 15.997299, -3.696163, -1.530932, 15.997299, -2.8288958, -2.8288958, 15.997299, -2.8288958, 2.827917, 15.997299, -3.696163, 1.529953, 15.997299, -3.5356302, -3.5356302, 11.998461, -1.9136648, -4.6202035, -15.000483, -1.673845, -4.0416994, -17.444002, -4.374511, -0.0009789467, -17.444002, -4.0416994, 1.6728659, -17.444002, -3.0931873, 3.092208, -17.444002, -1.673845, 4.04072, -17.444002, -3.0931873, -3.0931873, -17.444002, -4.0416994, -1.673845, -17.444002, -1.9136648, 4.6192245, -15.000483, -3.5356302, 3.5346518, 11.998461, -4.6202035, 1.9126859, 11.998461, -5, -0.0009789467, 11.998461, -4.6202035, -1.9136648, 11.998461, -3.5356302, -3.5356302, -15.000483, -5, -0.0009789467, -15.000483, -4.6202035, 1.9126859, -15.000483, -4.6202035, -1.9136648, -15.000483, -3.5356302, 3.5346518, -15.000483)
 
 [sub_resource type="Curve" id="Curve_laggi"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(0.8, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -70,20 +69,14 @@ max_linear_force = 15.0
 max_vertical_force = 10.0
 max_torque = 20.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1265069387]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.332996e-08, 0.76250076)
-visible = false
-shape = SubResource("CapsuleShape3D_vo0vy")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=757089957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -3)
+shape = SubResource("ConvexPolygonShape3D_6yaq5")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1244196742]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -3)
-visible = false
-shape = SubResource("BoxShape3D_beyo5")
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=9365639]
+shape = SubResource("ConvexPolygonShape3D_gahvl")
 
-[node name="submarine" parent="." unique_id=1472708832 instance=ExtResource("2_w4tfr")]
-
-[node name="Propeller" parent="submarine" index="7" unique_id=979770371]
-visible = false
+[node name="luther_sub_ext" parent="." unique_id=739785868 instance=ExtResource("2_shaca")]
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1201884900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5644534, 2.310649, -18.2247)
@@ -114,14 +107,14 @@ process_material = SubResource("ParticleProcessMaterial_beyo5")
 draw_pass_1 = SubResource("PointMesh_w4tfr")
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="." unique_id=1513719610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, -7.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.9, -8.2)
 remote_path = NodePath("../SubViewport/Camera3D")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1944179739]
 size = Vector2i(128, 128)
 
 [node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=969240049]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, -7.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.9, -8.2)
 fov = 45.0
 
 [node name="MarginContainer" type="MarginContainer" parent="SubViewport" unique_id=970729623]
@@ -210,10 +203,9 @@ scale = Vector2(0.1, 0.1)
 texture = ExtResource("5_y7j3k")
 
 [node name="DevTurretMount" parent="." unique_id=527828432 instance=ExtResource("8_shaca")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -9.7)
 
-[node name="Camera3D" parent="DevTurretMount/Azimuth/Elevation/SubViewport" parent_id_path=PackedInt32Array(527828432, 2032378867) index="0" unique_id=1456312714]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -10)
+[node name="DevTurretMount2" parent="." unique_id=235318843 instance=ExtResource("8_shaca")]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, -4.8, 0)
 
-[editable path="submarine"]
-[editable path="DevTurretMount"]
+[editable path="luther_sub_ext"]

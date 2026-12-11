@@ -1,16 +1,23 @@
 extends DebugCommand
 
 
+func get_wanted_operands() -> Array[DebugMenu.OperandType]:
+	return [DebugMenu.OperandType.INT]
+
+
 func get_keywords() -> Array[String]:
 	return ["set-fps","fps"]
 
 
 func get_help_text() -> String:
-	return "Sets the max fps"
+	return "Sets the max fps."
 
 
 func get_verbose_help_text() -> String:
-	return "Sets the max fps"
+	return (
+"""Sets the max fps.
+If no fps is supplied, will print what fps is currently set to."""
+)
 
 
 func execute(operands: Array[String] = []):

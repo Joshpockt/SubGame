@@ -1,5 +1,18 @@
 extends CanvasLayer
 
+enum OperandType {
+	NIL,
+	STRING,
+	INT,
+	FLOAT,
+	COLOR,
+	VEC2,
+	VEC3,
+	DIR,
+	FILE,
+	SCENE,
+}
+
 @onready var fps_label: Label = %FPSLabel
 @onready var frame_time_label: Label = %FrameTimeLabel
 @onready var frames_label: Label = %FramesLabel
@@ -68,14 +81,26 @@ func enter(text: String):
 	
 	print_console_error("Could not find the command: \"%s\"" % keyword)
 
+func to_note(text: String, type: String = "NOTE") -> String:
+	return "[color=cyan]%s[/color]: " % type + text + "\n"
+
+func to_warning(text: String, type: String = "WARNING") -> String:
+	return "[color=yellow][wave freq=5]%s[/wave][/color]: " % type + text + "\n"
+
+func to_error(text: String, type: String = "WARNING") -> String:
+	return "[color=red][shake rate=20 level=15]%s[/shake][/color]: " % type + text + "\n"
+
 func print_console(text: String):
 	rich_text_label.text += text + "\n"
 
+func print_console_note(text: String, type: String = "NOTE"):
+	rich_text_label.text += to_note(text, type)
+
 func print_console_warning(text: String, type: String = "WARNING"):
-	rich_text_label.text += "[color=yellow][wave freq=5]%s[/wave][/color]: " % type + text + "\n"
+	rich_text_label.text += to_warning(text, type)
 
 func print_console_error(text: String, type: String = "ERROR"):
-	rich_text_label.text += "[color=red][shake rate=20 level=15]%s[/shake][/color]: " % type + text + "\n"
+	rich_text_label.text += to_error(text, type)
 
 func clear_console():
 	rich_text_label.text = ""

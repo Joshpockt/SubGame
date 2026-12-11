@@ -1,44 +1,48 @@
 [gd_scene format=3 uid="uid://cedob6rcaja7l"]
 
 [ext_resource type="Script" uid="uid://p03rpdew6318" path="res://src/Ships/SubComponents/SubWeapons/Turret/turret_mount.gd" id="1_nkb42"]
+[ext_resource type="PackedScene" uid="uid://b0r5s3knijrkn" path="res://Assets/Models/ShipParts/Turrets/30mmTurret/30mm_turret.glb" id="2_so0xi"]
 [ext_resource type="Script" uid="uid://buw4ta2m30c8w" path="res://src/Ships/SubComponents/SubWeapons/Turret/external_camera.gd" id="2_tws5b"]
 [ext_resource type="Texture2D" uid="uid://byb0tmy4p5das" path="res://Assets/Textures/crosshair.png" id="3_2t60m"]
 
-[node name="DevTurretMount" type="Node3D" unique_id=527828432 node_paths=PackedStringArray("azimuth_pivot", "elevation_pivot")]
+[node name="DevTurretMount" type="Node3D" unique_id=527828432 node_paths=PackedStringArray("azimuth_pivot", "elevation_pivot", "barrel")]
 script = ExtResource("1_nkb42")
-azimuth_pivot = NodePath("Azimuth")
-elevation_pivot = NodePath("Azimuth/Elevation")
+azimuth_max_rotation = 60.0
+elevation_max_rotation = 80.0
+azimuth_pivot = NodePath("30mm_turret/Cylinder_001")
+elevation_pivot = NodePath("30mm_turret/Cylinder_001/Cylinder_002")
+barrel = NodePath("30mm_turret/Cylinder_001/Cylinder_002/Barrel")
 
-[node name="Azimuth" type="Node3D" parent="." unique_id=1055603652]
+[node name="30mm_turret" parent="." unique_id=1928071379 instance=ExtResource("2_so0xi")]
 
-[node name="Elevation" type="Node3D" parent="Azimuth" unique_id=1550027325]
-
-[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Azimuth/Elevation" unique_id=571457378]
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="30mm_turret/Cylinder_001/Cylinder_002" parent_id_path=PackedInt32Array(1928071379, 41655645) index="0" unique_id=571457378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20000005, -1.0999999)
 remote_path = NodePath("../SubViewport/Camera3D")
 script = ExtResource("2_tws5b")
 screen_id = "TURRET_1"
 
-[node name="SubViewport" type="SubViewport" parent="Azimuth/Elevation" unique_id=2032378867]
+[node name="SubViewport" type="SubViewport" parent="30mm_turret/Cylinder_001/Cylinder_002" parent_id_path=PackedInt32Array(1928071379, 41655645) index="1" unique_id=2032378867]
 size = Vector2i(128, 128)
 
-[node name="Camera3D" type="Camera3D" parent="Azimuth/Elevation/SubViewport" unique_id=1456312714]
+[node name="Camera3D" type="Camera3D" parent="30mm_turret/Cylinder_001/Cylinder_002/SubViewport" unique_id=1456312714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -2.1)
 fov = 35.0
 
-[node name="CenterContainer" type="CenterContainer" parent="Azimuth/Elevation/SubViewport" unique_id=920749180]
+[node name="CenterContainer" type="CenterContainer" parent="30mm_turret/Cylinder_001/Cylinder_002/SubViewport" unique_id=920749180]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="Azimuth/Elevation/SubViewport/CenterContainer" unique_id=2054891224]
+[node name="TextureRect" type="TextureRect" parent="30mm_turret/Cylinder_001/Cylinder_002/SubViewport/CenterContainer" unique_id=2054891224]
 modulate = Color(0, 1, 0.2509804, 1)
 texture_filter = 1
 layout_mode = 2
 texture = ExtResource("3_2t60m")
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="Azimuth/Elevation" unique_id=1040295840]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, 0.2)
+[node name="SpotLight3D2" type="SpotLight3D" parent="30mm_turret/Cylinder_001/Cylinder_002" parent_id_path=PackedInt32Array(1928071379, 41655645) index="2" unique_id=1040295840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30000007, -0.89999986)
 light_color = Color(0.99, 0.9438, 0.7128, 1)
 light_energy = 48.0
 light_volumetric_fog_energy = 0.5
@@ -46,4 +50,7 @@ spot_range = 500.0
 spot_attenuation = 2.0
 spot_angle = 20.0
 
-[node name="Barrel" type="Marker3D" parent="Azimuth/Elevation" unique_id=815761059]
+[node name="Barrel" type="Marker3D" parent="30mm_turret/Cylinder_001/Cylinder_002" parent_id_path=PackedInt32Array(1928071379, 41655645) index="3" unique_id=815761059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.100000024, -2.1)
+
+[editable path="30mm_turret"]

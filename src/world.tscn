@@ -5,6 +5,7 @@
 [ext_resource type="Material" uid="uid://dnr1pukciqkn7" path="res://world.tres" id="3_36ipd"]
 [ext_resource type="Shape3D" uid="uid://du088cf1v8iud" path="res://Assets/Models/Caves/test_cave3.res" id="3_t101k"]
 [ext_resource type="PackedScene" uid="uid://b1sf8parf6ifn" path="res://thermal_vent.tscn" id="6_usxdn"]
+[ext_resource type="PackedScene" uid="uid://c864js3238ehe" path="res://src/Creatures/DevFish/dev_fish.tscn" id="7_jvefd"]
 [ext_resource type="PackedScene" uid="uid://bcn0heigi10pr" path="res://src/Misc/Blinky.tscn" id="9_dotkg"]
 
 [sub_resource type="Environment" id="Environment_3cfgd"]
@@ -107,5 +108,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 381.16425, -55.520035, -471.2
 
 [node name="ThermalVent6" parent="." unique_id=1878620174 instance=ExtResource("6_usxdn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 416.3167, -58.456177, -496.896)
+
+[node name="DevFish" parent="." unique_id=297756122 instance=ExtResource("7_jvefd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 168)
 
 [editable path="test_cave3"]
