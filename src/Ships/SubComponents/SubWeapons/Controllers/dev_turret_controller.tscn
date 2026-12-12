@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bfok1iukok0my"]
+
+[ext_resource type="Script" uid="uid://pdu13t2bxv8y" path="res://src/Ships/SubComponents/SubWeapons/Controllers/turret_control_station.gd" id="1_pflfx"]
+[ext_resource type="Script" uid="uid://biwa0j28dtdbf" path="res://src/Components/interaction_area.gd" id="2_dtwbh"]
+[ext_resource type="Shader" uid="uid://dcn6bo2rhrmle" path="res://Assets/Shaders/screen.gdshader" id="3_god6o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_beyo5"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rq0h4"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_god6o")
+shader_parameter/scanlines = 128.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_dklud"]
+size = Vector2(0.75, 0.75)
+
+[node name="TurretControlStation" type="Node3D" unique_id=1881967721 node_paths=PackedStringArray("interaction_area", "player_standing_marker", "camera_marker")]
+script = ExtResource("1_pflfx")
+interaction_area = NodePath("InteractionArea")
+player_standing_marker = NodePath("Player")
+camera_marker = NodePath("Camera")
+camera_fov = 55.0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=110267281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.3)
+size = Vector3(1, 1, 0.4)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=2035899118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Player" type="Marker3D" parent="." unique_id=654282882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.90000004)
+
+[node name="Camera" type="Marker3D" parent="." unique_id=1718071839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.8000001)
+
+[node name="InteractionArea" type="Area3D" parent="." unique_id=266509981]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("2_dtwbh")
+metadata/_custom_type_script = "uid://biwa0j28dtdbf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=469370278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_beyo5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=69595395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = SubResource("ShaderMaterial_rq0h4")
+mesh = SubResource("QuadMesh_dklud")

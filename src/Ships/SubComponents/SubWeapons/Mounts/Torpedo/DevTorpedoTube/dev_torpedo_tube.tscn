@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bjrddqqqptuc1"]
+
+[ext_resource type="Script" uid="uid://2ok82b4hao02" path="res://src/Ships/SubComponents/SubWeapons/Scripts/weapon_mount.gd" id="1_gjg4m"]
+[ext_resource type="PackedScene" uid="uid://crxdyjcx2h8xd" path="res://torpedo.tscn" id="2_o20da"]
+
+[node name="DevTorpedoTube" type="Node3D" unique_id=1008923959 node_paths=PackedStringArray("barrel")]
+script = ExtResource("1_gjg4m")
+barrel = NodePath("Marker3D")
+projectile_scene = ExtResource("2_o20da")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1525053092]

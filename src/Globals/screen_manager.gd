@@ -12,11 +12,18 @@ func register_screen(viewport: SubViewport, id: String) -> void:
 	if requests.has(id):
 		for request : Callable in requests[id]:
 			request.call(texture)
+			requests[id].erase(request)
 	#print(screens)
 
 func unregister_all():
 	screens.clear()
 	requests.clear()
+
+func has_id(id: String) -> bool:
+	if screens.has(id):
+		return true
+	else:
+		return false
 
 func get_screen(id: String) -> ViewportTexture:
 	#print("id")
@@ -34,3 +41,5 @@ func get_screen_deferred(id: String, callback: Callable) -> void:
 			requests[id].append(callback)
 		else:
 			requests[id] = [callback]
+	
+	#print(requests)

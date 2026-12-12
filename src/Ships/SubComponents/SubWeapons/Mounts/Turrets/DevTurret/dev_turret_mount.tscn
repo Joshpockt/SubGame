@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cedob6rcaja7l"]
+
+[ext_resource type="Script" uid="uid://bga1gi5njs6b6" path="res://src/Ships/SubComponents/SubWeapons/Scripts/turret_mount.gd" id="1_7i2m6"]
+[ext_resource type="PackedScene" uid="uid://b0r5s3knijrkn" path="res://Assets/Models/ShipParts/Turrets/30mmTurret/30mm_turret.glb" id="2_yl1xi"]
+[ext_resource type="PackedScene" uid="uid://dh1l6wl31lmsl" path="res://src/Components/Screen/exterior_camera.tscn" id="3_nfbwu"]
+
+[node name="DevTurret" type="Node3D" unique_id=74681035 node_paths=PackedStringArray("camera", "azimuth_pivot", "elevation_pivot", "barrel")]
+script = ExtResource("1_7i2m6")
+camera = NodePath("30mm_turret/Cylinder_001/Cylinder_002/ExteriorCamera")
+azimuth_pivot = NodePath("30mm_turret/Cylinder_001")
+elevation_pivot = NodePath("30mm_turret/Cylinder_001/Cylinder_002")
+barrel = NodePath("30mm_turret/Cylinder_001/Cylinder_002/Marker3D")
+
+[node name="30mm_turret" parent="." unique_id=1928071379 instance=ExtResource("2_yl1xi")]
+
+[node name="ExteriorCamera" parent="30mm_turret/Cylinder_001/Cylinder_002" parent_id_path=PackedInt32Array(1928071379, 41655645) index="0" unique_id=623256095 instance=ExtResource("3_nfbwu")]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0.20000005, -1.0999999)
+camera_fov = 55.0
+
+[node name="Marker3D" type="Marker3D" parent="30mm_turret/Cylinder_001/Cylinder_002" parent_id_path=PackedInt32Array(1928071379, 41655645) index="1" unique_id=70857008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.100000024, -2.1)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="30mm_turret/Cylinder_001/Cylinder_002" parent_id_path=PackedInt32Array(1928071379, 41655645) index="2" unique_id=459047568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29999995, -1)
+light_color = Color(0.99, 0.9438, 0.7128, 1)
+light_energy = 32.0
+light_volumetric_fog_energy = 0.5
+spot_range = 500.0
+spot_attenuation = 1.35
+spot_angle = 25.0
+
+[editable path="30mm_turret"]

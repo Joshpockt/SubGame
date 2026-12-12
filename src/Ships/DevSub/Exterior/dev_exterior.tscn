@@ -7,7 +7,8 @@
 [ext_resource type="FontFile" uid="uid://dsxb51kgej2g5" path="res://Assets/Fonts/PxPlus_IBM_EGA_8x8.ttf" id="4_p8a78"]
 [ext_resource type="Script" uid="uid://he3ekr3fxxsu" path="res://src/Components/Sonar/sonar_listener.gd" id="5_3mdxh"]
 [ext_resource type="Texture2D" uid="uid://bn5xgg53goib3" path="res://icon.svg" id="5_y7j3k"]
-[ext_resource type="PackedScene" uid="uid://cedob6rcaja7l" path="res://src/Ships/SubComponents/SubWeapons/Turret/dev_turret_mount.tscn" id="8_shaca"]
+[ext_resource type="PackedScene" uid="uid://cedob6rcaja7l" path="res://src/Ships/SubComponents/SubWeapons/Mounts/Turrets/DevTurret/dev_turret_mount.tscn" id="8_shaca"]
+[ext_resource type="PackedScene" uid="uid://bjrddqqqptuc1" path="res://src/Ships/SubComponents/SubWeapons/Mounts/Torpedo/DevTorpedoTube/dev_torpedo_tube.tscn" id="9_6yaq5"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5og5y"]
 friction = 0.8
@@ -138,9 +139,6 @@ theme_override_font_sizes/font_size = 8
 text = "AMMO: 1
 HE"
 
-[node name="TorpedoSpawn" type="Marker3D" parent="." unique_id=1115925574]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -21.5)
-
 [node name="SonarTransceiver" type="Node3D" parent="." unique_id=256956669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
 script = ExtResource("4_gidhb")
@@ -203,9 +201,14 @@ scale = Vector2(0.1, 0.1)
 texture = ExtResource("5_y7j3k")
 
 [node name="DevTurretMount" parent="." unique_id=527828432 instance=ExtResource("8_shaca")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -9.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -11.7)
 
 [node name="DevTurretMount2" parent="." unique_id=235318843 instance=ExtResource("8_shaca")]
 transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, -4.8, 0)
+upsidedown = true
+
+[node name="DevTorpedoTube" parent="." unique_id=1008923959 node_paths=PackedStringArray("exterior") instance=ExtResource("9_6yaq5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -22)
+exterior = NodePath("..")
 
 [editable path="luther_sub_ext"]

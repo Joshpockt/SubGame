@@ -4,6 +4,7 @@ class_name Helm
 @export var sub_exterior : SubExterior
 @export var fuel_gauge : Gauge
 @export var velocity_gauge : Gauge
+@export var weapon_mount : WeaponMount
 
 func _ready() -> void:
 	super()
@@ -31,8 +32,8 @@ func _control_process(_delta):
 	sub_exterior.vertical_input = vertical_input
 	
 	if Input.is_action_just_pressed("shoot"):
-		if $"../DevTorpedoController":
-			$"../DevTorpedoController".shoot()
+		if weapon_mount:
+			weapon_mount.shoot()
 
 func _on_controller_update(peer_id: int):
 	sub_exterior.set_multiplayer_authority(peer_id)
