@@ -26,7 +26,7 @@ size = Vector2i(128, 128)
 
 [node name="Camera3D" type="Camera3D" parent="30mm_turret/Cylinder_001/Cylinder_002/SubViewport" unique_id=1456312714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -2.1)
-fov = 35.0
+fov = 55.0
 
 [node name="CenterContainer" type="CenterContainer" parent="30mm_turret/Cylinder_001/Cylinder_002/SubViewport" unique_id=920749180]
 anchors_preset = 15
@@ -47,7 +47,7 @@ light_color = Color(0.99, 0.9438, 0.7128, 1)
 light_energy = 48.0
 light_volumetric_fog_energy = 0.5
 spot_range = 500.0
-spot_attenuation = 2.0
+spot_attenuation = 1.35
 spot_angle = 20.0
 
 [node name="Barrel" type="Marker3D" parent="30mm_turret/Cylinder_001/Cylinder_002" parent_id_path=PackedInt32Array(1928071379, 41655645) index="3" unique_id=815761059]

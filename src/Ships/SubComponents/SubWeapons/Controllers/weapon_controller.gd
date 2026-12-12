@@ -14,6 +14,7 @@ class_name SubWeaponController
 @export var projectile_spawn_marker : Node3D
 @export var exterior : SubExterior
 
+
 var ammo := 0:
 	set(value):
 		ammo = clamp(value, 0, max_ammo)

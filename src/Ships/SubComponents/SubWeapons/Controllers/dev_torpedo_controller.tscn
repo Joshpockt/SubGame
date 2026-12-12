@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dg6o6veiqfyvc"]
 
-[ext_resource type="Script" uid="uid://b57segjxvob3o" path="res://src/Ships/SubComponents/SubWeapons/Controllers/controller.gd" id="1_ahufy"]
+[ext_resource type="Script" uid="uid://b57segjxvob3o" path="res://src/Ships/SubComponents/SubWeapons/Controllers/weapon_controller.gd" id="1_ahufy"]
 [ext_resource type="PackedScene" uid="uid://crxdyjcx2h8xd" path="res://torpedo.tscn" id="2_g5wq6"]
 [ext_resource type="Script" uid="uid://bdcdflr0khk0s" path="res://src/Ships/SubComponents/SubWeapons/Controllers/loader.gd" id="2_vwcfs"]
 [ext_resource type="Script" uid="uid://biwa0j28dtdbf" path="res://src/Components/interaction_area.gd" id="3_g5wq6"]

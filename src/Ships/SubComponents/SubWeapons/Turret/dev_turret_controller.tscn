@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfok1iukok0my"]
 
-[ext_resource type="Script" uid="uid://b57segjxvob3o" path="res://src/Ships/SubComponents/SubWeapons/Controllers/controller.gd" id="1_lhtts"]
+[ext_resource type="Script" uid="uid://b57segjxvob3o" path="res://src/Ships/SubComponents/SubWeapons/Controllers/weapon_controller.gd" id="1_lhtts"]
 [ext_resource type="Script" uid="uid://pdu13t2bxv8y" path="res://src/Ships/SubComponents/SubWeapons/Turret/turret_control_station.gd" id="2_ancaj"]
 [ext_resource type="PackedScene" uid="uid://bm8lb3iqru7b0" path="res://shell_projectile.tscn" id="2_qagco"]
 [ext_resource type="Script" uid="uid://biwa0j28dtdbf" path="res://src/Components/interaction_area.gd" id="3_kijyl"]
